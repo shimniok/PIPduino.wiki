@@ -4,9 +4,18 @@ PIPduino is a 'duino you can easily Put In a Project.
 
 ## Features
 
-# Pinout
+ * Each digital and analog pin has a corresponding 5V and GND pin.
+ * Flexible power: voltage regulator takes 6.1-15V, power from any 5V/GND pin
+ * FTDI / Serial port can power the board
+ * SPI port doubles as ISP port, user selectable
+ * I2C port for interfacing all those sensors 
+ * ATmega328P at 16MHz, Arduino Optiboot, looks like an Uno board
+ * Optional 3mm indicator LEDs (leave them off to reduce power consumption)
 
-# Digital
+# Pinout
+The PIPduino breaks out dedicated digital and analog pins as well as pins for Serial, SPI, and I2C.
+
+## Digital
 D0: used for TXO
 D1: used for RXI
 D2: Digital Port
@@ -16,7 +25,7 @@ D5: Digital Port
 D6: Digital Port
 D7: Digital Port
 
-# Analog
+## Analog
 A0: Analog Port
 A1: Analog Port
 A2: Analog Port
@@ -27,7 +36,7 @@ A6: Analog Port
 A7: Analog Port
 
 ## SPI/ISP
-The SPI port doubles as the In-System Programming port (AVRISP). Use the solder jumper under the board to select whether to connect D9 to SS for SPI use, or to connect RESET to SS for ISP use.
+The SPI port doubles as the In-System Programming port (AVRISP). Use the SS solder jumper under the board to select SPI:D9 to use the SPI port with D9 as the slave select pin.
 
 ## I2C
 The A4 and A5 pins are dedicated to I2C SDA and SCL use, respectively, since so many sensors speak I2C. Pull-up resistors are included. The board has connections for four I2C devices but you can also daisy chain them, too.
@@ -35,8 +44,23 @@ The A4 and A5 pins are dedicated to I2C SDA and SCL use, respectively, since so 
 ## Serial / FTDI
 The D0 and D1 pins are broken out to the FTDI/Serial port for RXI and TXO pins, respectively. The FTDI pins can be used for Arduino program downloading, or can be used for serial I/O. Because there's no pull-up they can also be used for GPIO pins D0 and D1.
 
-# Maximum Ratings
+# Electrical Ratings
+Regulator will operate from 6.1-15V. The ATmega328P runs on 5V (5.5V absolute max)
 
 # Programming
+## FTDI
+You can program with a standard FTDI cable or Sparkfun FTDI basic breakout or equivalent.
 
-# Adding Power
+## ISP
+You can also program with ISP. On the bottom of the board, use the SS solder jumper to select ISP:RES for ISP programming.
+
+# Power
+Flexibility is the key here. You can power the PIPduino and power your sensors and devices in many ways.
+
+Power with...
+  * 6.1-15V to the VIN/GND pins
+  * 5V from FTDI*
+  * 5V to the 5V/GND POWER port
+  * 5V to any 5V pin (digital, analog, SPI, I2C)
+
+* There's a protection diode that drops 0.2-0.5V based on current
