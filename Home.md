@@ -16,24 +16,24 @@ PIPduino is a 'duino you can easily Put In a Project. [For sale (soon) on Tindie
 The PIPduino breaks out dedicated digital and analog pins as well as pins for Serial, SPI, and I2C.
 
 ## Digital
-D0: used for TXO
-D1: used for RXI
-D2: Digital Port
-D3: Digital Port
-D4: Digital Port
-D5: Digital Port
-D6: Digital Port
-D7: Digital Port
+ * D0: used for TXO
+ * D1: used for RXI
+ * D2: Digital Port
+ * D3: Digital Port
+ * D4: Digital Port
+ * D5: Digital Port
+ * D6: Digital Port
+ * D7: Digital Port
 
 ## Analog
-A0: Analog Port
-A1: Analog Port
-A2: Analog Port
-A3: Analog Port
-A4: used for SDA
-A5: used for SCL
-A6: Analog Port
-A7: Analog Port
+ * A0: Analog Port
+ * A1: Analog Port
+ * A2: Analog Port
+ * A3: Analog Port
+ * A4: used for SDA
+ * A5: used for SCL
+ * A6: Analog Port
+ * A7: Analog Port
 
 ## SPI/ISP
 The SPI port doubles as the In-System Programming port (AVRISP). Use the SS solder jumper under the board to select SPI:D9 to use the SPI port with D9 as the slave select pin.
