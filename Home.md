@@ -1,6 +1,6 @@
 # Introduction
 
-PIPduino is a 'duino you can easily Put In a Project.
+PIPduino is a 'duino you can easily Put In a Project. [For sale (soon) on Tindie](https://www.tindie.com/products/bot_thoughts/pipduino).
 
 ## Features
 
