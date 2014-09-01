@@ -58,9 +58,11 @@ You can also program with ISP. On the bottom of the board, use the SS solder jum
 Flexibility is the key here. You can power the PIPduino and power your sensors and devices in many ways.
 
 Power with...
-  * 6.1-15V to the VIN/GND pins
   * 5V from FTDI*
   * 5V to the 5V/GND POWER port
   * 5V to any 5V pin (digital, analog, SPI, I2C)
+  * Vin(min) = Vcc+0.23 to Vin(max) = 16V to the VIN/GND pins
+
+The onboard regulator features reverse bias protection and thermal shutdown protection.
 
 * There's a protection diode that drops 0.2-0.5V based on current
