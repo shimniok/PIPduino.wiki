@@ -57,12 +57,17 @@ You can also program with ISP. On the bottom of the board, use the SS solder jum
 # Power
 Flexibility is the key here. You can power the PIPduino and power your sensors and devices in many ways.
 
-Power with...
-  * 5V from FTDI*
-  * 5V to the 5V/GND POWER port
-  * 5V to any 5V pin (digital, analog, SPI, I2C)
-  * Vin(min) = Vcc+0.23 to Vin(max) = 16V to the VIN/GND pins
+* Use the onboard regulator. Connect the VIN/GND port to a supply of anywhere from Vcc+0.23V to 16V.
+* Bypass the regulator and supply 3.3V or 5V directly to any VCC/GND pin pair.
+* FTDI can supply voltage through the VCC pin if the board is not powered. A diode allows you to plug in FTDI whether the board is already powered or not. It drops 0.2-0.5V depending on current draw. 
 
-The onboard regulator features reverse bias protection and thermal shutdown protection.
+CAUTION: in any case above, your FTDI adapter's output voltage must be LESS THAN the voltage on the VCC pins of the POWER, ANALOG, DIGITAL, and I2C ports.
 
-* There's a protection diode that drops 0.2-0.5V based on current
+## Onboard Regulator
+The onboard regulator features reverse bias protection and thermal shutdown protection. Because of the DPAK package for the regulator IC and due to robust thermal design of the board, it has been tested to supply a full 500mA continuous without going into thermal shutdown.
+
+In fact, I torture-tested the board, powering it with a 3S LiPo (~12V), dumping out over 520mA (above the rated spec for the regulator) for a good five minutes. The hottest spot I measured was a stable 140°C on the tab. Ambient temperature was 22°C. The regulator never went into thermal shutdown. When tested at approximately 250mA, the hottest temperature I found after several minutes was a stable 93°C.
+
+Note that a lower input voltage won't make so much heat. And drawing less current means less heat. A higher ambient temperature will reduce heat dissipation, so keep that in mind.
+
+CAUTION: when supplying maximum current, the board gets REALLY HOT!!
