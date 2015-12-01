@@ -1,1 +1,1 @@
-For documentation, please see the documentation folder in the (repo)[..].
+For documentation, please see the documentation folder in the [repo](../..).
