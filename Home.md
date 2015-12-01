@@ -82,3 +82,8 @@ In fact, I torture-tested the board, powering it with a 3S LiPo (~12V), dumping 
 Note that a lower input voltage won't make so much heat. And drawing less current means less heat. A higher ambient temperature will reduce heat dissipation, so keep that in mind.
 
 CAUTION: when supplying maximum current, the board gets REALLY HOT!!
+
+# Mounting
+
+* Mounting holes for M3 (#4) size screws on a 40mm square
+* Board size is 46mm (13/16") square
